@@ -3,7 +3,6 @@ layout: post
 title:  "GCloud cli using a service account"
 ---
 
-# How to authenticate gcloud-cli using a service account
 
 This applies to such use cases where using a personal account is not an option. For example to run a cronjob in a remote server.
 

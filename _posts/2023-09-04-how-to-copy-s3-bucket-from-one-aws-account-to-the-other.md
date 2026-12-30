@@ -3,7 +3,6 @@ layout: post
 title:  "How to copy S3 bucket from one AWS account to the other"
 ---
 
-# How to copy S3 bucket from one AWS account to the other
 
 1. Allow `ListBucket`, `GetObjectTagging`, and `GetObject` access on the source bucket for the destination account. This 
    can be done by adding this statement to the source bucket's "Bucket policy";

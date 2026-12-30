@@ -3,7 +3,6 @@ layout: post
 title:  "How to install a read-only MCP server in Kubernetes cluster and connect OpenCode with it"
 ---
 
-# How to install a read-only MCP server in Kubernetes cluster and connect OpenCode with it
 
 **MCP** (Model Context Protocol) lets an AI coding agent such as **OpenCode** talk to external
 systems through a standardized protocol. [kubernetes-mcp-server](https://github.com/containers/kubernetes-mcp-server)

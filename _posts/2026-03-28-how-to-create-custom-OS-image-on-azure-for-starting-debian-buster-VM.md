@@ -3,7 +3,6 @@ layout: post
 title:  "Create custom OS image on Azure for starting Debian buster VM"
 ---
 
-# How to Create a custom OS image on Azure for starting Debian buster VMs
 
 Debian 10, nicknamed as `buster` has reached its end of life. If you need to start a new VM using this OS to run your legacy app, these instructions might help.
 

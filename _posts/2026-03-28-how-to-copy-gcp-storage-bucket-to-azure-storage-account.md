@@ -3,7 +3,6 @@ layout: post
 title:  "Copy GCP storage bucket to Azure storage account"
 ---
 
-# How to copy GCP storage bucket to Azure storage account
 
 ## 1. Install requisite tools
 1. az cli (https://learn.microsoft.com/en-us/cli/azure/install-azure-cli-linux?pivots=apt)

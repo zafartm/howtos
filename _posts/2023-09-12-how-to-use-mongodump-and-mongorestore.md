@@ -3,7 +3,6 @@ layout: post
 title: "How to move data from one mongo server to the other using mongodump and mongorestore"
 ---
 
-# How to move data from one mongo server to the other using mongodump and mongorestore
 
 ### 1. Get into the source server
 

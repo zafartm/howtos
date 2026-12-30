@@ -2,7 +2,6 @@
 layout: post
 title:  "How to setup ingress on AKS (Azure k8s service) using letsencrypt certs for SSL"
 ---
-# How to setup ingress on AKS (Azure k8s service) using letsencrypt certs for SSL
 
 ### Install cert-manager
 ```shell
