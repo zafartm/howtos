@@ -42,7 +42,8 @@ flowchart LR
 
 On the machine that has access to the Kubernetes cluster (i.e. where `kubectl` works), create a
 user-mode systemd unit:
-> This example uses kubernetes-mcp-server running in a namespace of same name. Adopt if you want to use some other service.
+
+> This example uses kubernetes-mcp-server running in a namespace of the same name. Adapt if you want to use some other service.
 
 `~/.config/systemd/user/kubectl-pf-mcp.service`
 
@@ -76,6 +77,8 @@ A few things worth noting here:
   run it.
 - One unit per forwarded service. If you want to port-forward multiple Kubernetes services, create
   a separate user-mode systemd unit for each one.
+- Only `ClusterIP` services that are not already reachable through the cluster's endpoint need this 
+  treatment. See the Bonus section at the end to know how to create tunnel using cluster's endpoint.
 
 Now enable it and make sure it also starts at boot, even when nobody is logged in:
 
@@ -181,10 +184,6 @@ Host remote-k8s-tunnels
 ```
 
 Each `LocalForward` line adds one more tunnel on top of the single SSH connection.
-
-> Also note: there is no need to port-forward services that are already reachable through the
-> cluster's endpoint on ports 80/443. Only `ClusterIP` services that are *not* exposed via the
-> cluster's endpoint need the `kubectl port-forward` treatment shown in step 1.
 
 **After editing `~/.ssh/config`, you must restart autossh** for the changes to take effect —
 autossh only reads the config when it starts:
