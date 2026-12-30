@@ -1,3 +1,68 @@
-theme: jekyll-theme-leap-day
-google_analytics: G-3NMF13CEBR
+remote_theme: cotes2020/jekyll-theme-chirpy
+
+plugins:
+  - jekyll-remote-theme
+  - jekyll-paginate
+  - jekyll-seo-tag
+  - jekyll-archives
+  - jekyll-sitemap
+  - jekyll-include-cache
+  - jekyll-feed
+
+lang: en
+timezone: Asia/Kolkata
+
+title: Howtos
+tagline: Technical notes and how-to guides
+description: Technical notes and how-to guides by zafartm.
+
+url: https://zafartm.github.io
 baseurl: /howtos
+
+github:
+  username: zafartm
+
+social:
+  name: zafartm
+  links:
+    - https://github.com/zafartm
+
+analytics:
+  google:
+    id: G-3NMF13CEBR
+
+toc: true
+paginate: 10
+
+collections:
+  tabs:
+    output: true
+    sort_by: order
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+      comments: false
+      toc: true
+      mermaid: true
+  - scope:
+      path: ""
+      type: tabs
+    values:
+      layout: page
+      permalink: /:title/
+
+sass:
+  style: compressed
+
+jekyll-archives:
+  enabled: [categories, tags]
+  layouts:
+    category: category
+    tag: tag
+  permalinks:
+    tag: /tags/:name/
+    category: /categories/:name/
