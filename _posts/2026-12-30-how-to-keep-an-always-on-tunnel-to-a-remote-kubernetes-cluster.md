@@ -43,7 +43,11 @@ flowchart TD
 On the machine that has access to the Kubernetes cluster (i.e. where `kubectl` works), create a
 user-mode systemd unit:
 
-> This example uses kubernetes-mcp-server running in a namespace of the same name. Adapt if you want to use some other service.
+> This example uses kubernetes-mcp-server running in a cluster-mcp-readonly namespace. Adapt 
+> if you want to use some other service.
+
+> To know how to setup a readonly MCP server for your Kubernetes cluster, follow this article;
+> [How to install a read-only MCP server in Kubernetes cluster and connect OpenCode with it]({{ site.baseurl }}/2026/12/30/how-to-install-a-read-only-mcp-server-in-kubernetes-cluster-and-connect-opencode-with-it.html)
 
 `~/.config/systemd/user/kubectl-pf-mcp.service`
 
@@ -52,7 +56,7 @@ user-mode systemd unit:
 Description=Kubectl Port Forward - MCP server
 
 [Service]
-ExecStart=/usr/bin/kubectl port-forward -n kubernetes-mcp-server svc/kubernetes-mcp-server 8080:8080
+ExecStart=/usr/bin/kubectl port-forward -n cluster-mcp-readonly svc/kubernetes-mcp-server 8080:8080
 Restart=always
 RestartSec=3
 
