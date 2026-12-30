@@ -130,6 +130,9 @@ A few things worth noting here:
 - `ExitOnForwardFailure yes` makes SSH exit immediately if the local forward cannot be bound —
   otherwise autossh would think everything is fine while the tunnel silently does nothing.
 - `SessionType none` tells SSH not to open an interactive shell for the tunnel connection.
+  
+> Note: `remote-k8s` and `remote-k8s-tunnels` are just two host aliases that I chose. You can
+> choose your own names. Adapt the commands below once you change these names.
 
 ## Step 3 - Install autossh
 
