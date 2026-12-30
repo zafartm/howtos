@@ -10,7 +10,7 @@ plugins:
   - jekyll-feed
 
 lang: en
-timezone: Asia/Kolkata
+timezone: Asia/Karachi
 
 title: Howtos
 tagline: Technical notes and how-to guides
