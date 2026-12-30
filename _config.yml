@@ -1,3 +1,5 @@
-theme: jekyll-theme-leap-day
+# theme: jekyll-theme-leap-day
+theme: jekyll-theme-chirpy
 google_analytics: G-3NMF13CEBR
 baseurl: /howtos
+mermaid: true
