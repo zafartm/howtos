@@ -34,8 +34,8 @@ flowchart TD
     subgraph cluster[Kubernetes cluster]
         svc["svc/some-cluster-ip-server<br/>(ClusterIP:8080)"]
     end
-    laptop -- "autossh tunnel (9101:8080)" --> pf
-    pf -- "kubectl port-forward (8080:8080)" --> svc
+    laptop -- "autossh tunnel (9101:8080)" --> bastion
+    bastion -- "kubectl port-forward (8080:8080)" --> cluster
 ```
 
 ## Step 1 - Run `kubectl port-forward` as a user-mode systemd service
