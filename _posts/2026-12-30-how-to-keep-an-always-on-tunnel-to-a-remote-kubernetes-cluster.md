@@ -26,7 +26,7 @@ you having to do anything.
 The topology looks like this:
 
 ```mermaid
-flowchart LR
+flowchart TD
     laptop["Your laptop<br/>127.0.0.1:9101"]
     subgraph bastion[Bastion host - has cluster access]
         pf["127.0.0.1:8080"]
