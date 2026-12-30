@@ -20,12 +20,12 @@ The flow looks like this:
 
 ```mermaid
 flowchart TD
-    oc["OpenCode<br/>(your laptop)"] -- "http://127.0.0.1:8080/mcp" --> pf["kubectl port-forward"]
-    pf -- "cluster API access" --> api["Kubernetes API server"]
+    oc["OpenCode<br/>(your laptop)"] --> pf["kubectl port-forward"]
     subgraph cluster[Kubernetes cluster]
         mcp["kubernetes-mcp-server<br/>(read-only, ClusterIP:8080)"]
     end
     pf --> mcp
+    
 ```
 
 > Prerequisites: a cluster you can reach with `kubectl`, Helm installed on your machine, and OpenCode installed.
