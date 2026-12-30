@@ -1,7 +1,6 @@
 ---
 layout: post
-title: "How to keep an always-on, auto-reconnecting tunnel to a remote Kubernetes cluster"
-mermaid: true
+title:  "How to keep an always-on, auto-reconnecting tunnel to a remote Kubernetes cluster"
 ---
 
 # How to keep an always-on, auto-reconnecting tunnel to a remote Kubernetes cluster
