@@ -20,21 +20,29 @@ closes or the network hiccups. The setup in this article makes the chain self-he
 - An **SSH tunnel** to that machine is kept alive by **autossh**, which reconnects whenever the
   connection drops.
 
-The end result is that the service is reachable on your laptop at a fixed local port, always, without
+The end result is that the service is reachable on your laptop at a fixed local port, always reconnecting, without
 you having to do anything.
 
 The topology looks like this:
 
-```
-your laptop                        remote server                     kubernetes cluster
------------                        -------------                     ----------------
-localhost:9101  -- ssh tunnel -->  127.0.0.1:8080 (port-forward) -->  kubectl port-forward --> svc (ClusterIP)
+```mermaid
+flowchart LR
+    laptop["Your laptop<br/>127.0.0.1:9101"]
+    subgraph bastion[Bastion host - has cluster access]
+        pf["127.0.0.1:8080"]
+    end
+    subgraph cluster[Kubernetes cluster]
+        svc["svc/some-cluster-ip-server<br/>(ClusterIP:8080)"]
+    end
+    laptop -- "autossh tunnel (9101:8080)" --> pf
+    pf -- "kubectl port-forward (8080:8080)" --> svc
 ```
 
 ## Step 1 - Run `kubectl port-forward` as a user-mode systemd service
 
 On the machine that has access to the Kubernetes cluster (i.e. where `kubectl` works), create a
 user-mode systemd unit:
+> This example uses kubernetes-mcp-server running in a namespace of same name. Adopt if you want to use some other service.
 
 `~/.config/systemd/user/kubectl-pf-mcp.service`
 
@@ -66,6 +74,8 @@ A few things worth noting here:
   i.e. it starts whenever your user manager starts.
 - Everything runs in user mode, so no root is needed anywhere — neither to create the unit nor to
   run it.
+- One unit per forwarded service. If you want to port-forward multiple Kubernetes services, create
+  a separate user-mode systemd unit for each one.
 
 Now enable it and make sure it also starts at boot, even when nobody is logged in:
 
@@ -172,6 +182,10 @@ Host remote-k8s-tunnels
 
 Each `LocalForward` line adds one more tunnel on top of the single SSH connection.
 
+> Also note: there is no need to port-forward services that are already reachable through the
+> cluster's endpoint on ports 80/443. Only `ClusterIP` services that are *not* exposed via the
+> cluster's endpoint need the `kubectl port-forward` treatment shown in step 1.
+
 **After editing `~/.ssh/config`, you must restart autossh** for the changes to take effect —
 autossh only reads the config when it starts:
 
@@ -183,6 +197,15 @@ autossh only reads the config when it starts:
    ```shell
    autossh -f remote-k8s-tunnels
    ```
+
+## Tested environment
+
+This setup was tested on:
+
+- **Local machine:** Ubuntu 24.04 Desktop
+- **Middle machine (bastion host with access to the remote cluster):** Ubuntu 24.04 Server
+
+Adopt the details (package manager, paths, service names, etc.) according to your own environment.
 
 ## Summary
 
