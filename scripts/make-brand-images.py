@@ -32,6 +32,10 @@ from PIL import Image, ImageDraw, ImageFont
 ACCENT = (138, 180, 248, 255)   # #8ab4f8, Chirpy dark-mode link color
 DARK = (27, 27, 30, 255)        # #1b1b1e, Chirpy dark-mode background
 WHITE = (255, 255, 255, 255)    # prompt ink, like a real shell
+# Fraction of the inscribed-circle radius the group's corners may reach.
+# The theme clips the sidebar img to a circle; this keeps the white ink
+# (cursor corners included) safely inside that clip.
+M = 0.90
 MONO = "/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf"
 
 root = sys.argv[1] if len(sys.argv) > 1 else "."
@@ -47,13 +51,20 @@ def frame(size, cursor):
     """
     img = Image.new("RGBA", (size, size), DARK)
     d = ImageDraw.Draw(img)
-    f = ImageFont.truetype(MONO, int(size * 0.62))
+    # Circle-safe scale: the theme clips the sidebar img to a circle, so the
+    # group's corners must stay inside the inscribed circle (see M).
+    # Group width/height scale linearly with the font size, so
+    # solve for the size that puts the corner distance at M * size/2.
+    r0 = ImageFont.truetype(MONO, size).getbbox("$")
+    A = 2.9 * (r0[2] - r0[0])   # group width at fs=size (2*cw + gap, gap=0.9*cw)
+    B = 1.25 * (r0[3] - r0[1])  # group height at fs=size (cursor is taller)
+    f = ImageFont.truetype(MONO, int(M * size * size / (A * A + B * B) ** 0.5))
     b = d.textbbox((0, 0), "$", font=f)
     tw, th = b[2] - b[0], b[3] - b[1]
 
     cw = tw               # cursor same width as the '$' ink
     ch = th * 1.25        # cursor taller than the '$'
-    gap = size * 0.04
+    gap = 0.9 * cw         # gap is 90% of the cursor width
     total = tw + gap + cw # same layout in both frames -> fixed '$'
     x = (size - total) / 2          # left edge of the glyph ink
     bottom = size / 2 + ch / 2      # shared baseline (bottom-aligns both)
@@ -109,17 +120,17 @@ glyphset["dollar"].draw(bpen)
 d_path = pen.getCommands()
 x0, y0, x1, y1 = bpen.bounds  # font units, y-up
 
-# map the glyph ink box onto the 512 viewBox, centered, ~62% of the canvas
-target = 512 * 0.62
-s = target / (y1 - y0)
-cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
-
-# block cursor: same width as the '$' ink, taller than it, bottom-aligned,
-# with a gap — same proportions as the PNG/GIF frames, in font units
+# Circle-safe scale + group centering (same M and proportions as frame()).
+# Group bounds in font units: x0 .. x1+gap_f+cw_f, y0 .. y0+ch_f
 th_f = y1 - y0
 ch_f = th_f * 1.25
 cw_f = x1 - x0
-gap_f = (512 * 0.04) / s
+gap_f = 0.9 * cw_f
+Wu = 2.9 * cw_f           # cw + gap + cw
+Hu = ch_f
+s = 2 * M * 256 / (Wu * Wu + Hu * Hu) ** 0.5
+cx = (x0 + x1 + gap_f + cw_f) / 2
+cy = y0 + ch_f / 2
 svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
   <rect width="512" height="512" fill="#1b1b1e"/>
   <g transform="translate(256,256) scale({s:.4f},{-s:.4f}) translate({-cx:.2f},{-cy:.2f})">
