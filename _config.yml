@@ -17,6 +17,12 @@ description: Technical notes and how-to guides by zafartm.
 url: https://zafartm.github.io
 baseurl: /howtos
 
+# Pin the post URL scheme to date-only. Jekyll's default `date` style is
+# /:categories/:year/:month/:day/:title.html, which silently inserts a
+# category segment into every post URL as soon as posts have categories —
+# changing already-indexed URLs. Pinning keeps URLs stable.
+permalink: /:year/:month/:day/:title.html
+
 github:
   username: zafartm
 

@@ -1,6 +1,9 @@
 ---
 layout: post
 title:  "How to install a read-only MCP server in Kubernetes cluster and connect OpenCode with it"
+description: "Install the read-only Kubernetes MCP server in a cluster and connect OpenCode to it, with scoped RBAC and no public exposure."
+categories: [ai, kubernetes]
+tags: [kubernetes, mcp, ai]
 ---
 
 

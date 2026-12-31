@@ -1,6 +1,9 @@
 ---
 layout: post
 title:  "Create custom OS image on Azure for starting Debian buster VM"
+description: "Create a custom Debian buster OS image on Azure to run legacy apps on an end-of-life OS: download, convert to VHD, upload, and register the image."
+categories: [cloud]
+tags: [azure, debian, vm]
 ---
 
 

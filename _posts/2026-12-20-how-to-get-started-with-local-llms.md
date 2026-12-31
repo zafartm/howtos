@@ -1,6 +1,9 @@
 ---
 layout: post
 title:  "How to get started with local LLMs"
+description: "Run large language models on your own hardware with Docker, Ollama, Otari, and OpenCode — no API bills, and no data leaving your machine."
+categories: [ai]
+tags: [llm, ai, docker, ollama]
 ---
 
 

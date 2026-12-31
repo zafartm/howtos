@@ -1,6 +1,9 @@
 ---
 layout: post
 title:  "How to mount a remote folder over SSH"
+description: "Mount a remote folder over SSH with sshfs so files on a remote server appear as a local directory. Three short steps, no extra tooling."
+categories: [linux]
+tags: [ssh, linux]
 ---
 
 Mounting a remote folder over SSH makes files on a remote server available as a local folder — no copying back and forth. This post shows the three steps involved: install `sshfs`, create a local mount point, and mount the remote directory.

@@ -1,6 +1,9 @@
 ---
 layout: post
 title:  "GCloud cli using a service account"
+description: "Authenticate the gcloud CLI with a service account instead of a personal account — the right setup for cronjobs and automation on remote servers."
+categories: [cloud]
+tags: [gcp, cli, authentication]
 ---
 
 

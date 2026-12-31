@@ -1,6 +1,9 @@
 ---
 layout: post
 title:  "How to deploy a multi container application to a docker server"
+description: "Deploy a multi-container application to a single Docker server without Kubernetes or Swarm: a local registry, docker compose, and a simple build-deploy cycle."
+categories: [devops]
+tags: [docker, deployment]
 ---
 
 

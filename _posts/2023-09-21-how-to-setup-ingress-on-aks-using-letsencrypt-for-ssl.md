@@ -1,6 +1,9 @@
 ---
 layout: post
 title:  "How to setup ingress on AKS (Azure k8s service) using letsencrypt certs for SSL"
+description: "Set up ingress on AKS with the nginx controller and cert-manager issuing Let's Encrypt certificates, so services are exposed over HTTPS automatically."
+categories: [cloud, kubernetes]
+tags: [kubernetes, azure, ingress, ssl]
 ---
 
 Exposing services on AKS (Azure Kubernetes Service) over HTTPS needs an ingress controller and automatically-renewing certificates. This post sets up ingress-nginx with cert-manager issuing Let's Encrypt certs, including notes on the places where the official Azure docs don't work.

@@ -1,6 +1,9 @@
 ---
 layout: post
 title:  "How to keep an always-on, auto-reconnecting tunnel to a remote Kubernetes cluster"
+description: "Keep an always-on, auto-reconnecting tunnel to a remote Kubernetes cluster: kubectl port-forward as a user-mode systemd service, kept alive by autossh."
+categories: [kubernetes]
+tags: [kubernetes, ssh, networking]
 ---
 
 A `ClusterIP` service in a remote Kubernetes cluster is only reachable from inside the cluster network — no Ingress, no load balancer. This post builds an always-on path to it from your laptop: `kubectl port-forward` as a user-mode systemd service, kept alive over an autossh SSH tunnel.

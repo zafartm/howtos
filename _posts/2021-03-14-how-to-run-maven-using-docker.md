@@ -1,6 +1,9 @@
 ---
 layout: post
 title:  "How to run maven using docker"
+description: "Run Maven inside a Docker container with a small wrapper script, keeping Java build toolchains isolated from the host machine."
+categories: [build]
+tags: [docker, maven, java]
 ---
 
 You don't need Maven installed on your machine to build Java projects. This post runs Maven inside a Docker container through a small wrapper script, keeping the build toolchain isolated from the host.
