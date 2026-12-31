@@ -46,6 +46,12 @@ collections:
 defaults:
   - scope:
       path: ""
+    values:
+      # site-wide social share card (og:image / twitter:image). Regenerate
+      # with scripts/make-og-image.py.
+      image: /assets/img/og-default.png
+  - scope:
+      path: ""
       type: posts
     values:
       layout: post
