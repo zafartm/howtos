@@ -29,34 +29,37 @@ from PIL import Image, ImageDraw, ImageFont
 
 ACCENT = (138, 180, 248, 255)   # #8ab4f8, Chirpy dark-mode link color
 DARK = (27, 27, 30, 255)        # #1b1b1e, Chirpy dark-mode background
+WHITE = (255, 255, 255, 255)    # prompt ink, like a real shell
 MONO = "/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf"
 
 root = sys.argv[1] if len(sys.argv) > 1 else "."
 
 
 def frame(size, cursor):
-    """Opaque accent square with a dark '$' centered; optional block cursor.
+    """Opaque field square with a white '$' centered; optional block cursor.
 
+    The cursor slot is always reserved (the '$' x-position is computed from
+    the full group width), so the '$' never moves between GIF frames.
     All geometry scales with `size` so every rendered file is proportional.
     """
     img = Image.new("RGBA", (size, size), ACCENT)
     d = ImageDraw.Draw(img)
-    f = ImageFont.truetype(MONO, int(size * 0.78))
+    f = ImageFont.truetype(MONO, int(size * 0.72))
     b = d.textbbox((0, 0), "$", font=f)
     tw, th = b[2] - b[0], b[3] - b[1]
 
-    ch = th * 0.5           # terminal block cursor: ~half the glyph ink height
+    ch = th * 0.6           # terminal block cursor, taller than half the ink
     cw = ch * 0.72
     gap = size * 0.035
-    total = tw + (gap + cw if cursor else 0)
+    total = tw + gap + cw   # same layout in both frames -> fixed '$'
     x = (size - total) / 2  # left edge of the glyph ink
     y = size / 2 - (b[1] + b[3]) / 2  # vertical centering of the ink
 
-    d.text((x - b[0], y), "$", font=f, fill=DARK)
+    d.text((x - b[0], y), "$", font=f, fill=WHITE)
     if cursor:
         cx = x + tw + gap
         ytop = y + th - ch  # cursor sits on the glyph's baseline
-        d.rectangle([cx, ytop, cx + cw, ytop + ch], fill=DARK)
+        d.rectangle([cx, ytop, cx + cw, ytop + ch], fill=WHITE)
     return img
 
 
@@ -116,8 +119,8 @@ gap_f = (512 * 0.035) / s
 svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
   <rect width="512" height="512" fill="#8ab4f8"/>
   <g transform="translate(256,256) scale({s:.4f},{-s:.4f}) translate({-cx:.2f},{-cy:.2f})">
-    <path d="{d_path}" fill="#1b1b1e"/>
-    <rect x="{x1 + gap_f:.2f}" y="{y0:.2f}" width="{cw_f:.2f}" height="{ch_f:.2f}" fill="#1b1b1e"/>
+    <path d="{d_path}" fill="#ffffff"/>
+    <rect x="{x1 + gap_f:.2f}" y="{y0:.2f}" width="{cw_f:.2f}" height="{ch_f:.2f}" fill="#ffffff"/>
   </g>
 </svg>
 """
