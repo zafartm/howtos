@@ -3,6 +3,8 @@ layout: post
 title:  "How to run leiningen using docker"
 ---
 
+You don't need Leiningen installed on your machine to build Clojure projects. This post runs Leiningen inside a Docker container through a small wrapper script, keeping the build toolchain isolated from the host.
+
 
 ## leind
 Save the following command in a file named `leind` in project's root directory.

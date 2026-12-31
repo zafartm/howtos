@@ -3,6 +3,8 @@ layout: post
 title:  "How to copy S3 bucket from one AWS account to the other"
 ---
 
+Copying an S3 bucket from one AWS account to another takes two things: read access on the source bucket for the destination account, and a sync of the data. This post walks through both — a bucket policy statement on the source, and a single `aws s3 sync` command.
+
 
 1. Allow `ListBucket`, `GetObjectTagging`, and `GetObject` access on the source bucket for the destination account. This 
    can be done by adding this statement to the source bucket's "Bucket policy";

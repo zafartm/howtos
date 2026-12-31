@@ -3,6 +3,8 @@ layout: post
 title:  "How to run maven using docker"
 ---
 
+You don't need Maven installed on your machine to build Java projects. This post runs Maven inside a Docker container through a small wrapper script, keeping the build toolchain isolated from the host.
+
 
 ## mvnd
 Save the following command in a file named `mvnd` in project's root directory.

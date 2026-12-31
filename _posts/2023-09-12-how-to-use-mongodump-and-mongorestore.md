@@ -3,6 +3,8 @@ layout: post
 title: "How to move data from one mongo server to the other using mongodump and mongorestore"
 ---
 
+Moving data between MongoDB servers doesn't need any special tooling — `mongodump` and `mongorestore` are enough. This post walks through the flow: dump each database, move the archives to the target server, and restore, with a dry run first to be safe.
+
 
 ### 1. Get into the source server
 

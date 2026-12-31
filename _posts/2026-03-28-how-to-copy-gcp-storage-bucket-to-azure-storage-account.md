@@ -3,6 +3,8 @@ layout: post
 title:  "Copy GCP storage bucket to Azure storage account"
 ---
 
+Moving a bucket from Google Cloud Storage to Azure Blob storage is a straightforward job for `azcopy`, once both sides are authenticated. This post covers the whole flow: installing the tools, logging in to Azure, and copying the data with a single command.
+
 
 ## 1. Install requisite tools
 1. az cli (https://learn.microsoft.com/en-us/cli/azure/install-azure-cli-linux?pivots=apt)
