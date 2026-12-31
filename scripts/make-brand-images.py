@@ -3,10 +3,12 @@
 
 Mark: a DejaVu Sans Mono Bold "$" — the bash user prompt — with a block
 cursor that BLINKS in the sidebar avatar (animated GIF; browsers never
-animate favicons, so those use the static frame). The accent-blue
-(#8ab4f8) field is opaque and identical in both the light and dark themes;
-the theme's CSS clips the sidebar img to a circle (.rounded-circle +
-overflow:hidden), so the GIF itself is a square.
+animate favicons, so those use the static frame). The cursor is the same
+width as the '$' ink and taller than it, both bottom-aligned with a gap.
+The field is the dark-mode theme background (#1b1b1e): it blends into the
+dark sidebar (intended) and stands out on the light theme. The theme's CSS
+clips the sidebar img to a circle (.rounded-circle + overflow:hidden), so
+the GIF itself is a square.
 
 Usage: python3 scripts/make-brand-images.py [repo-root]
 
@@ -36,30 +38,32 @@ root = sys.argv[1] if len(sys.argv) > 1 else "."
 
 
 def frame(size, cursor):
-    """Opaque field square with a white '$' centered; optional block cursor.
+    """Opaque field square with a white '$' and a white block cursor.
 
-    The cursor slot is always reserved (the '$' x-position is computed from
-    the full group width), so the '$' never moves between GIF frames.
-    All geometry scales with `size` so every rendered file is proportional.
+    The cursor is the same width as the '$' ink and taller than it; both are
+    bottom-aligned with a gap between them. The cursor slot is always
+    reserved (the '$' x-position is computed from the full group width), so
+    the '$' never moves between GIF frames. All geometry scales with `size`.
     """
-    img = Image.new("RGBA", (size, size), ACCENT)
+    img = Image.new("RGBA", (size, size), DARK)
     d = ImageDraw.Draw(img)
-    f = ImageFont.truetype(MONO, int(size * 0.72))
+    f = ImageFont.truetype(MONO, int(size * 0.62))
     b = d.textbbox((0, 0), "$", font=f)
     tw, th = b[2] - b[0], b[3] - b[1]
 
-    ch = th * 0.6           # terminal block cursor, taller than half the ink
-    cw = ch * 0.72
-    gap = size * 0.035
-    total = tw + gap + cw   # same layout in both frames -> fixed '$'
-    x = (size - total) / 2  # left edge of the glyph ink
-    y = size / 2 - (b[1] + b[3]) / 2  # vertical centering of the ink
+    cw = tw               # cursor same width as the '$' ink
+    ch = th * 1.25        # cursor taller than the '$'
+    gap = size * 0.04
+    total = tw + gap + cw # same layout in both frames -> fixed '$'
+    x = (size - total) / 2          # left edge of the glyph ink
+    bottom = size / 2 + ch / 2      # shared baseline (bottom-aligns both)
+    ytop_glyph = bottom - th        # '$' ink top
+    y = ytop_glyph - b[1]           # draw origin so ink top lands on ytop_glyph
 
     d.text((x - b[0], y), "$", font=f, fill=WHITE)
     if cursor:
         cx = x + tw + gap
-        ytop = y + th - ch  # cursor sits on the glyph's baseline
-        d.rectangle([cx, ytop, cx + cw, ytop + ch], fill=WHITE)
+        d.rectangle([cx, bottom - ch, cx + cw, bottom], fill=WHITE)
     return img
 
 
@@ -110,14 +114,14 @@ target = 512 * 0.62
 s = target / (y1 - y0)
 cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
 
-# block cursor, same proportions as the PNG frames (ch = 0.5*ink height,
-# cw = 0.72*ch, gap = 0.035*512px), expressed in font units
+# block cursor: same width as the '$' ink, taller than it, bottom-aligned,
+# with a gap — same proportions as the PNG/GIF frames, in font units
 th_f = y1 - y0
-ch_f = th_f * 0.5
-cw_f = ch_f * 0.72
-gap_f = (512 * 0.035) / s
+ch_f = th_f * 1.25
+cw_f = x1 - x0
+gap_f = (512 * 0.04) / s
 svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" fill="#8ab4f8"/>
+  <rect width="512" height="512" fill="#1b1b1e"/>
   <g transform="translate(256,256) scale({s:.4f},{-s:.4f}) translate({-cx:.2f},{-cy:.2f})">
     <path d="{d_path}" fill="#ffffff"/>
     <rect x="{x1 + gap_f:.2f}" y="{y0:.2f}" width="{cw_f:.2f}" height="{ch_f:.2f}" fill="#ffffff"/>
