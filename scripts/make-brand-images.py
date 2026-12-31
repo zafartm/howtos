@@ -21,7 +21,6 @@ Outputs (same paths the theme's favicons.html include / sidebar reference):
   assets/img/favicons/web-app-manifest-192x192.png
   assets/img/favicons/web-app-manifest-512x512.png
   assets/img/favicons/site.webmanifest
-  favicon.ico                              (repo root, 16/32/48)
 """
 import json
 import os
@@ -94,8 +93,6 @@ save(os.path.join(fav, "web-app-manifest-512x512.png"), static)
 ico = static.resize((96, 96), Image.LANCZOS)
 ico.save(os.path.join(fav, "favicon.ico"), sizes=[(16, 16), (32, 32), (48, 48)])
 print("wrote", os.path.join(fav, "favicon.ico"), [(16, 16), (32, 32), (48, 48)])
-ico.save(os.path.join(root, "favicon.ico"), sizes=[(16, 16), (32, 32), (48, 48)])
-print("wrote", os.path.join(root, "favicon.ico"), [(16, 16), (32, 32), (48, 48)])
 
 # --- SVG favicon: exact '$' outline extracted from the font ------------------
 from fontTools.pens.svgPathPen import SVGPathPen
