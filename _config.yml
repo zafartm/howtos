@@ -13,6 +13,7 @@ timezone: Asia/Karachi
 title: Howtos
 tagline: Technical notes and how-to guides
 description: Technical notes and how-to guides by zafartm.
+avatar: /assets/img/avatar.gif
 
 url: https://zafartm.github.io
 baseurl: /howtos

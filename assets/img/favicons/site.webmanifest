@@ -1,0 +1,22 @@
+{
+  "name": "Howtos",
+  "short_name": "Howtos",
+  "description": "Technical notes and how-to guides",
+  "icons": [
+    {
+      "src": "/howtos/assets/img/favicons/web-app-manifest-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/howtos/assets/img/favicons/web-app-manifest-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "start_url": "/howtos/",
+  "theme_color": "#8ab4f8",
+  "background_color": "#1b1b1e",
+  "display": "standalone"
+}
